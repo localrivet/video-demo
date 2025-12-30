@@ -1,0 +1,279 @@
+* {
+	margin: 0;
+	padding: 0;
+	box-sizing: border-box;
+}
+
+:root {
+	--bg-primary: #0a0a0a;
+	--bg-secondary: #141414;
+	--bg-tertiary: #1e1e1e;
+	--text-primary: #ffffff;
+	--text-secondary: #a0a0a0;
+	--accent: #3b82f6;
+	--accent-hover: #2563eb;
+	--danger: #ef4444;
+	--success: #22c55e;
+	--warning: #eab308;
+}
+
+html, body {
+	height: 100%;
+	font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+	background: var(--bg-primary);
+	color: var(--text-primary);
+}
+
+/* Home Page */
+.home {
+	min-height: 100vh;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	padding: 2rem;
+}
+
+.hero {
+	text-align: center;
+	max-width: 600px;
+}
+
+.hero h1 {
+	font-size: 3rem;
+	font-weight: 700;
+	margin-bottom: 1rem;
+}
+
+.hero p {
+	font-size: 1.25rem;
+	color: var(--text-secondary);
+	margin-bottom: 2rem;
+}
+
+.create-btn {
+	background: var(--accent);
+	color: white;
+	border: none;
+	padding: 1rem 2.5rem;
+	font-size: 1.125rem;
+	font-weight: 600;
+	border-radius: 0.5rem;
+	cursor: pointer;
+	transition: background 0.2s;
+}
+
+.create-btn:hover:not(:disabled) {
+	background: var(--accent-hover);
+}
+
+.create-btn:disabled {
+	opacity: 0.6;
+	cursor: not-allowed;
+}
+
+.features {
+	display: flex;
+	gap: 2rem;
+	margin-top: 4rem;
+	flex-wrap: wrap;
+	justify-content: center;
+}
+
+.feature {
+	text-align: center;
+	padding: 1.5rem;
+	max-width: 200px;
+}
+
+.feature .icon {
+	font-size: 2.5rem;
+	display: block;
+	margin-bottom: 1rem;
+}
+
+.feature h3 {
+	font-size: 1rem;
+	font-weight: 600;
+	margin-bottom: 0.5rem;
+}
+
+.feature p {
+	font-size: 0.875rem;
+	color: var(--text-secondary);
+}
+
+/* Room Page */
+.room {
+	height: 100vh;
+	display: flex;
+	flex-direction: column;
+	background: var(--bg-primary);
+}
+
+.error-banner {
+	background: var(--danger);
+	color: white;
+	padding: 0.75rem 1rem;
+	text-align: center;
+	font-size: 0.875rem;
+}
+
+.video-grid {
+	flex: 1;
+	display: grid;
+	gap: 0.5rem;
+	padding: 0.5rem;
+	grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+	grid-auto-rows: 1fr;
+}
+
+.video-grid.single {
+	grid-template-columns: 1fr;
+	max-width: 800px;
+	margin: 0 auto;
+	width: 100%;
+}
+
+.video-container {
+	position: relative;
+	background: var(--bg-secondary);
+	border-radius: 0.5rem;
+	overflow: hidden;
+	min-height: 200px;
+}
+
+.video-container video {
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+}
+
+.video-container.local video {
+	transform: scaleX(-1);
+}
+
+.video-container .label {
+	position: absolute;
+	bottom: 0.5rem;
+	left: 0.5rem;
+	background: rgba(0, 0, 0, 0.6);
+	padding: 0.25rem 0.5rem;
+	border-radius: 0.25rem;
+	font-size: 0.75rem;
+}
+
+/* Controls */
+.controls {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	padding: 1rem 1.5rem;
+	background: var(--bg-secondary);
+	border-top: 1px solid var(--bg-tertiary);
+}
+
+.status {
+	display: flex;
+	align-items: center;
+	gap: 0.5rem;
+	font-size: 0.875rem;
+	color: var(--text-secondary);
+}
+
+.status-dot {
+	width: 8px;
+	height: 8px;
+	border-radius: 50%;
+}
+
+.status-dot.connecting {
+	background: var(--warning);
+	animation: pulse 1s infinite;
+}
+
+.status-dot.connected {
+	background: var(--success);
+}
+
+.status-dot.disconnected {
+	background: var(--danger);
+}
+
+@keyframes pulse {
+	0%, 100% { opacity: 1; }
+	50% { opacity: 0.5; }
+}
+
+.buttons {
+	display: flex;
+	gap: 0.75rem;
+}
+
+.control-btn {
+	width: 48px;
+	height: 48px;
+	border-radius: 50%;
+	border: none;
+	background: var(--bg-tertiary);
+	color: var(--text-primary);
+	font-size: 1.25rem;
+	cursor: pointer;
+	transition: all 0.2s;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+}
+
+.control-btn:hover {
+	background: var(--accent);
+}
+
+.control-btn.active {
+	background: var(--danger);
+}
+
+.control-btn.leave {
+	background: var(--danger);
+	transform: rotate(135deg);
+}
+
+.control-btn.leave:hover {
+	background: #dc2626;
+}
+
+.control-btn.copy:hover {
+	background: var(--success);
+}
+
+.participants {
+	font-size: 0.875rem;
+	color: var(--text-secondary);
+}
+
+/* Responsive */
+@media (max-width: 640px) {
+	.hero h1 {
+		font-size: 2rem;
+	}
+
+	.features {
+		flex-direction: column;
+		align-items: center;
+	}
+
+	.video-grid {
+		grid-template-columns: 1fr;
+	}
+
+	.controls {
+		flex-wrap: wrap;
+		gap: 1rem;
+		justify-content: center;
+	}
+
+	.status, .participants {
+		width: 100%;
+		text-align: center;
+	}
+}
